@@ -1,4 +1,7 @@
 // Portafolio CodeFix: animaciones y armador de mensaje. Si algo falla, el contenido se sigue viendo.
+
+// OFERTA: cambia false por true SOLO cuando el cupón PRIMERACOMPRA ya funcione en las cinco apps.
+const OFERTA_ACTIVA = false;
 {
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -16,9 +19,21 @@ const raton = matchMedia('(hover: hover) and (pointer: fine)').matches;
   f.addEventListener('change', armar); f.addEventListener('submit', (e) => e.preventDefault()); armar();
 }
 
+/* 1b. Oferta: mostrar y copiar el código */
+if (OFERTA_ACTIVA) {
+  $$('[data-oferta]').forEach((e) => { e.hidden = false; });
+  const b = $('#copiar'), cod = $('#codigo'); let id = 0;
+  b.addEventListener('click', async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(cod.textContent); } catch { getSelection().selectAllChildren(cod); try { ok = document.execCommand('copy'); } catch { ok = false; } }
+    b.textContent = ok ? 'Código copiado' : 'Mantén apretado el código para copiarlo'; $('#copiado').textContent = b.textContent;
+    clearTimeout(id); id = setTimeout(() => { b.textContent = 'Copiar código'; }, 2600);
+  });
+}
+
 /* 2. Menú: se cierra al elegir y baja suave */
 document.addEventListener('click', (e) => {
-  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const a = e.target.closest('a[href^="#"]'); if (!a || a.closest('.ruta')) return;
   const d = $(a.getAttribute('href')); if (!d) return;
   e.preventDefault();
   const m = $('#menu'); if (m.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(m).hide();
@@ -35,74 +50,87 @@ const bucle = (el, paso) => {
   document.addEventListener('visibilitychange', rev);
 };
 
-/* 3. Fondo WebGL: cintas de luz a baja resolución y 30 cuadros por segundo */
-{
-  const c = $('#fondo'), gl = c.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
-  if (gl) {
-    const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-    const fs = `precision mediump float;uniform vec2 r,m;uniform float t;
-    void main(){vec2 u=(gl_FragCoord.xy*2.-r)/min(r.x,r.y);u+=m*.12;vec3 c=vec3(.022,.035,.042);
-      for(int i=0;i<5;i++){float k=float(i);
-        float y=sin(u.x*(.75+k*.17)+t*(.22+k*.05)+k*1.35)*(.42+k*.07)+sin(u.x*2.1-t*.31+k)*.09;
-        float d=abs(u.y-y+.15);float g=.011/(d+.012)+.05/(d*3.+.35);
-        vec3 h=mix(vec3(.12,.85,.72),vec3(1.,.36,.16),smoothstep(.55,1.,sin(k*1.9+u.x*.7+t*.12)*.5+.5));
-        c+=h*g*(.4-k*.034);}
-      c*=1.-.35*dot(u*.45,u*.45);gl_FragColor=vec4(c,1.);}`;
-    const sh = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s; };
-    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
-    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
-      gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, 'p'); gl.linkProgram(pr); gl.useProgram(pr); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-      const U = (n) => gl.getUniformLocation(pr, n), ur = U('r'), ut = U('t'), um = U('m');
-      let mx = 0, my = 0, x = 0, y = 0, antes = 0;
-      const medir = () => { const e = Math.min(.6, 900 / c.clientWidth); c.width = c.clientWidth * e; c.height = c.clientHeight * e; gl.viewport(0, 0, c.width, c.height); };
-      const pinta = (t) => { x += (mx - x) * .06; y += (my - y) * .06; gl.uniform2f(ur, c.width, c.height); gl.uniform2f(um, x, y); gl.uniform1f(ut, t / 1000 + 8); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-      medir(); pinta(0); new ResizeObserver(() => { medir(); pinta(antes); }).observe(c);
-      if (raton) addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth * 2 - 1; my = 1 - e.clientY / innerHeight * 2; }, { passive: true });
-      if (!quieto) bucle(c, (t) => { if (t - antes < 32) return; antes = t; pinta(t); });
-    }
-  }
+/* 3. Cosmos: nebulosa, estrellas y planetas (js/cosmos.js) */
+if (window.Cosmos) {
+  Cosmos.nebulosa($('#nebulosa')); Cosmos.estrellas($('#estrellas'));
+  $$('.planeta').forEach((c, i) => {
+    const pinta = Cosmos.planeta(c); if (!pinta) return;
+    let giro = i * 1.3, antes = 0, lentos = 0, hecho = false;
+    const una = () => { if (!hecho) { hecho = true; pinta(giro); } };
+    if (quieto) { new IntersectionObserver(([x], o) => { if (x.isIntersecting) { una(); o.disconnect(); } }, { rootMargin: '300px' }).observe(c); return; }
+    new IntersectionObserver(([x], o) => { if (x.isIntersecting) { una(); o.disconnect(); } }, { rootMargin: '300px' }).observe(c);
+    // Si el teléfono no alcanza a dibujar fluido, el planeta se queda quieto.
+    bucle(c, (t) => { const dt = t - antes; if (dt < 40 || lentos > 12) return; if (dt < 400) lentos = dt > 85 ? lentos + 1 : Math.max(0, lentos - 1); antes = t; giro += Math.min(dt, 100) * .00011; pinta(giro); });
+  });
 }
 
-/* 4. Aro 3D de celulares: gira solo y se arrastra */
+/* 4. Celulares en órbita alrededor del planeta: giran solos y se arrastran */
 {
   const aro = $('.aro'), fs = $$('figure', aro), n = fs.length; let g = .3, v = 0, x0 = null, ult = 0;
-  const pone = () => { const R = aro.clientWidth < 460 ? 190 : 290;
-    fs.forEach((f, i) => { const a = (i / n) * 2 * Math.PI + g, z = Math.cos(a);
-      f.style.transform = `translate3d(${(Math.sin(a) * R).toFixed(1)}px,${((1 - z) * -14).toFixed(1)}px,${((z - 1) * R).toFixed(1)}px) rotateY(${(Math.sin(a) * 38).toFixed(1)}deg)`;
-      f.style.opacity = Math.max(0, Math.min(1, (z + .55) * 1.5)).toFixed(2); f.style.zIndex = Math.round(z * 100) + 100; }); };
+  const pone = () => { const R = aro.clientWidth < 460 ? 205 : Math.min(330, aro.clientWidth * .52);
+    fs.forEach((f, i) => { const a = (i / n) * 2 * Math.PI + g, z = Math.cos(a), k = 1150 / (1150 + (1 - z) * R * 1.75);
+      f.style.transform = `translate3d(${(Math.sin(a) * R * 1.25 * k).toFixed(1)}px,${((1 - z) * -34 + Math.sin(a) * -46 * k).toFixed(1)}px,0) scale(${k.toFixed(3)}) perspective(900px) rotateY(${(Math.sin(a) * 34).toFixed(1)}deg)`;
+      f.style.opacity = 1; f.style.setProperty('--sombra', ((1 - z) * .36).toFixed(2)); f.style.zIndex = Math.round(z * 90) + 100 + (z > 0 ? 1 : -1); }); };
   pone(); addEventListener('resize', pone);
   aro.addEventListener('pointerdown', (e) => { x0 = e.clientX; v = 0; aro.setPointerCapture(e.pointerId); });
   aro.addEventListener('pointermove', (e) => { if (x0 === null) return; v = (e.clientX - x0) * .006; g += v; x0 = e.clientX; if (quieto) pone(); });
   for (const s of ['pointerup', 'pointercancel']) aro.addEventListener(s, () => { x0 = null; });
-  if (!quieto) bucle(aro, (t) => { const dt = Math.min(50, t - ult); ult = t; if (x0 === null) { v *= .94; g += v - dt * .00028; } pone(); });
+  if (!quieto) bucle(aro, (t) => { const dt = Math.min(50, t - ult); ult = t; if (x0 === null) { v *= .94; g += v - dt * .00022; } pone(); });
 }
 
 /* 5. Barra y botón fijo */
 {
-  const nav = $('.navbar'), fijo = $('.fijo'); let fin = false, ini = true;
-  const ver = () => { nav.classList.toggle('baja', !ini); fijo.classList.toggle('sale', !ini && !fin); };
+  const nav = $('.navbar'), fijo = $('.fijo'); let fin = false, ini = true, ap = false;
+  const ver = () => { nav.classList.toggle('baja', !ini); fijo.classList.toggle('sale', !ini && !fin && !ap); };
   new IntersectionObserver(([x]) => { ini = x.isIntersecting; ver(); }).observe($('.portada'));
+  new IntersectionObserver(([x]) => { ap = x.isIntersecting; ver(); }, { rootMargin: '-40% 0px -40%' }).observe($('#apps'));
   new IntersectionObserver(([x]) => { fin = x.isIntersecting; ver(); }).observe($('#contacto'));
 }
+
+/* 5b. Viaje entre apps: los planetas chicos llevan a cada app */
+const apps = $$('.app'), rutas = $$('.ruta a'), riel = $('.riel');
+const marca = (i) => rutas.forEach((r, k) => { const si = k === i; if (si === r.classList.contains('aqui')) return; r.classList.toggle('aqui', si); si ? r.setAttribute('aria-current', 'true') : r.removeAttribute('aria-current');
+  if (si) { const p = r.parentElement; p.scrollTo({ left: r.offsetLeft - p.clientWidth / 2 + r.offsetWidth / 2, behavior: quieto ? 'auto' : 'smooth' }); } });
+let irApp = (i) => riel.scrollTo({ left: apps[i].offsetLeft - (riel.clientWidth - apps[i].offsetWidth) / 2, behavior: quieto ? 'auto' : 'smooth' });
+rutas.forEach((r, i) => r.addEventListener('click', (e) => { e.preventDefault(); irApp(i); }));
+{ let espera = 0; riel.addEventListener('scroll', () => { if (espera) return; espera = requestAnimationFrame(() => { espera = 0; const m = riel.scrollLeft + riel.clientWidth / 2; let c = 0, d = 1e9; apps.forEach((a, i) => { const k = Math.abs(a.offsetLeft + a.offsetWidth / 2 - m); if (k < d) { d = k; c = i; } }); marca(c); }); }, { passive: true }); }
+marca(0);
+
+/* 5c. Chispas al tocar un botón */
+if (!quieto && Element.prototype.animate) document.addEventListener('click', (e) => {
+  if (!e.target.closest('.boton') || !e.clientX) return;
+  for (let i = 0; i < 12; i++) { const s = document.createElement('i'), a = i / 12 * 6.283 + Math.random() * .4, d = 46 + Math.random() * 60; s.className = 'chispa'; s.style.cssText = `left:${e.clientX}px;top:${e.clientY}px`; if (i % 3 === 0) s.style.background = '#ff6b3d';
+    document.body.append(s); s.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.1)`, opacity: 0 }], { duration: 520 + Math.random() * 260, easing: 'cubic-bezier(.1,.7,.3,1)' }).onfinish = () => s.remove(); }
+});
 
 /* 6. Animaciones con GSAP */
 if (!quieto && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true });
   gsap.from('.linea>span', { yPercent: 110, duration: 1, stagger: .1, ease: 'power4.out' });
   gsap.from('.entra', { y: 26, opacity: 0, duration: .8, delay: .35, stagger: .1, ease: 'power3.out' });
-  gsap.from('.aro', { scale: .8, opacity: 0, duration: 1.2, delay: .1, ease: 'expo.out' });
+  gsap.from('.aro', { opacity: 0, duration: 1.2, delay: .1, ease: 'power2.out' });
   gsap.to('#avance', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
   $$('.sube').forEach((e) => gsap.from(e, { y: 46, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 88%', once: true } }));
   const mm = gsap.matchMedia();
   gsap.timeline({ scrollTrigger: { trigger: '.escena', start: 'top 95%', end: 'top 20%', scrub: .5 } })
     .from('.ventana', { rotateX: 48, scale: .84, ease: 'none' }).from('.movil', { yPercent: 55, rotate: 9, ease: 'none' }, 0);
-  mm.add('(min-width: 992px)', () => {
-    const riel = $('.riel');
-    const base = () => Math.max(0, riel.scrollWidth - $('#apps .container-xl').clientWidth + 40);
-    const viaje = gsap.to(riel, { x: () => -base(), ease: 'none', scrollTrigger: { trigger: '#apps', start: 'top top', end: () => '+=' + base(), pin: true, scrub: .6, invalidateOnRefresh: true } });
-    $$('.app').forEach((a) => gsap.from($('.pantalla,.icono', a), { y: 60, rotate: 5, ease: 'none', scrollTrigger: { trigger: a, containerAnimation: viaje, start: 'left 100%', end: 'left 45%', scrub: true } }));
+  gsap.to('#nebulosa', { yPercent: -7, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+  gsap.to('#nebulosa', { opacity: .5, ease: 'none', scrollTrigger: { trigger: '#web', start: 'top bottom', end: 'top 30%', scrub: true } });
+  gsap.to('.aro', { scale: 1.12, yPercent: 14, ease: 'none', immediateRender: false, scrollTrigger: { trigger: '.portada', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.from('.contacto', { y: 110, ease: 'none', scrollTrigger: { trigger: '.contacto', start: 'top bottom', end: 'top 45%', scrub: .4 } });
+  // Computador alto y ancho: la sección se fija y se viaja de lado de un planeta al siguiente.
+  mm.add('(min-width: 992px) and (min-height: 620px)', () => {
+    const cont = $('#apps .container-xl'), n = apps.length, caja = () => cont.clientWidth - parseFloat(getComputedStyle(cont).paddingLeft) * 2, paso = () => document.documentElement.clientWidth, base = () => paso() * (n - 1);
+    const ancho = () => { riel.style.setProperty('--ancho', caja() + 'px'); riel.style.setProperty('--hueco', paso() - caja() + 'px'); };  ancho(); riel.classList.add('viaja'); ScrollTrigger.addEventListener('refreshInit', ancho);
+    const viaje = gsap.to(riel, { x: () => -base(), ease: 'none', scrollTrigger: { trigger: '#apps', start: 'top top', end: () => '+=' + base() * .55, pin: true, scrub: .7, invalidateOnRefresh: true, anticipatePin: 1,
+      snap: { snapTo: 1 / (n - 1), duration: { min: .2, max: .6 }, delay: .12, directional: false, ease: 'power2.inOut' }, onUpdate: (s) => marca(Math.round(s.progress * (n - 1))) } });
+    apps.forEach((a, i) => { if (!i) return; gsap.from($('.pantalla,.icono', a), { y: 90, rotate: 12, ease: 'none', scrollTrigger: { trigger: a, containerAnimation: viaje, start: 'left 100%', end: 'left 12%', scrub: true } });
+      gsap.from($('.planeta', a), { scale: .45, ease: 'none', scrollTrigger: { trigger: a, containerAnimation: viaje, start: 'left 100%', end: 'left 12%', scrub: true } }); });
+    const antes = irApp; irApp = (i) => { const s = viaje.scrollTrigger; scrollTo({ top: s.start + (s.end - s.start) * i / (n - 1), behavior: 'smooth' }); };
+    // Con el teclado: al llegar a un botón, la app se pone a la vista.
+    const foco = (e) => { const i = apps.indexOf(e.target.closest('.app')); if (i >= 0 && e.target.matches(':focus-visible')) { riel.parentElement.scrollLeft = 0; $('#apps').scrollLeft = 0; irApp(i); } };
+    riel.addEventListener('focusin', foco);
+    return () => { irApp = antes; riel.classList.remove('viaja'); riel.removeEventListener('focusin', foco); ScrollTrigger.removeEventListener('refreshInit', ancho); };
   });
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }

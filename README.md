@@ -5,7 +5,8 @@ Usa Bootstrap 5.3.3, GSAP 3.12.5 y WebGL, todo incluido en el proyecto.
 
 - `index.html`: textos, proyectos y enlaces
 - `styles.css`: colores y diseño
-- `js/main.js`: animaciones y mensaje de WhatsApp
+- `js/main.js`: animaciones, mensaje de WhatsApp e interruptor de la oferta (`OFERTA_ACTIVA`)
+- `js/cosmos.js`: estrellas, nebulosa y planetas
 - `vendor/`: Bootstrap y GSAP (no editar)
 - `img/`: imágenes en WebP
 - `fonts/`: tipografías Unbounded y Hanken Grotesk (licencias incluidas)

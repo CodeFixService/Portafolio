@@ -9,7 +9,7 @@
 <meta property="og:locale" content="es_CL">
 <meta property="og:title" content="Portafolio de Josué · CodeFix">
 <meta property="og:description" content="Páginas web, reservas online, aplicaciones y contenido para negocios en Chile.">
-<meta name="theme-color" content="#06090b">
+<meta name="theme-color" content="#04060d">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/bootstrap.min.css">
@@ -17,16 +17,18 @@
 <script defer src="vendor/bootstrap.bundle.min.js"></script>
 <script defer src="vendor/gsap.min.js"></script>
 <script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="js/cosmos.js"></script>
 <script defer src="js/main.js"></script>
 </head>
 <body>
+<div class="cosmos" aria-hidden="true"><canvas id="nebulosa"></canvas><canvas id="estrellas"></canvas></div>
 <nav class="navbar navbar-expand-lg fixed-top" aria-label="Principal">
   <div class="container-xl">
     <a class="navbar-brand" href="#inicio">CodeFix</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
     <div class="collapse navbar-collapse" id="menu">
       <div class="navbar-nav ms-auto gap-lg-3">
-        <a class="nav-link" href="#web">Web</a><a class="nav-link" href="#apps">Apps</a><a class="nav-link" href="#contenido">Contenido</a><a class="nav-link" href="#contacto">Contacto</a>
+        <a class="nav-link" href="#web">Web</a><a class="nav-link" href="#apps">Apps</a><a class="nav-link" href="#oferta" data-oferta hidden>40% de descuento</a><a class="nav-link" href="#contenido">Contenido</a><a class="nav-link" href="#contacto">Contacto</a>
       </div>
     </div>
   </div>
@@ -35,19 +37,19 @@
 
 <main>
   <section class="portada" id="inicio">
-    <canvas id="fondo" aria-hidden="true"></canvas>
     <div class="container-xl">
       <div class="row align-items-center g-4 g-lg-5">
         <div class="col-lg-6">
           <h1><span class="linea"><span>Tu negocio,</span></span><span class="linea"><span>abierto en cada</span></span><span class="linea"><span>celular</span></span></h1>
           <p class="entra my-4">Soy Josué. Creo páginas web, reservas online, apps y contenido para que tus clientes te encuentren y te escriban.</p>
           <div class="entra d-flex flex-wrap gap-3">
-            <a class="boton iman" href="#contacto">Quiero algo así</a>
-            <a class="boton otro iman" href="#web">Ver trabajos</a>
+            <a class="boton vivo iman" href="#apps">Explorar las apps</a>
+            <a class="boton otro iman" href="#contacto">Quiero algo así</a>
           </div>
+          <a class="aviso-oferta entra" href="#oferta" data-oferta hidden><b>40%</b><span>en tu primera compra con el código PRIMERACOMPRA</span></a>
         </div>
         <div class="col-lg-6">
-          <div class="aro"><div class="giro">
+          <div class="aro"><canvas class="planeta" data-tipo="0" data-colores="#0d6e72,#7ff0d8,#ff7a48" data-aro="1" aria-hidden="true"></canvas><div class="giro">
             <figure><img src="img/spacio5-celular.webp" width="720" height="1467" alt="Web de Spacio5 en el celular" loading="eager" draggable="false"></figure>
             <figure><img src="img/reservaki.webp" width="720" height="1558" alt="Reservaki: reserva de hora" loading="eager" draggable="false"></figure>
             <figure><img src="img/despega-pyme.webp" width="720" height="1558" alt="Despega Pyme: tienda online" loading="eager" draggable="false"></figure>
@@ -84,18 +86,62 @@
 
   <section class="seccion" id="apps">
     <div class="container-xl">
-      <div class="col-lg-9 mb-5">
-        <h2>Seis apps propias para negocios chilenos</h2>
-        <p class="suave mt-3 mb-0">Se abren desde un link y se instalan en el celular sin pasar por una tienda de apps. Las pantallas usan datos de ejemplo.</p>
+      <div class="mb-5">
+        <h2>Cada app es un mundo. Entra al tuyo</h2>
+        <p class="suave mt-3 mb-0">Crea tu cuenta gratis y úsala en el celular, sin pasar por una tienda de apps. Las pantallas usan datos de ejemplo.</p>
       </div>
+      <nav class="ruta" aria-label="Elegir una app"><a href="#app-reservaki" style="--c:#7a2f12;--d:#f2a64b"><i></i>Reservaki</a><a href="#app-despega" style="--c:#0c3fb0;--d:#5fc3a0"><i></i>Despega Pyme</a><a href="#app-bicitaller" style="--c:#0b4a2a;--d:#86d95a"><i></i>BiciTaller</a><a href="#app-billetera" style="--c:#04604c;--d:#e8d28a"><i></i>Billetera</a><a href="#app-estaciona" style="--c:#2a48b4;--d:#7f9cff"><i></i>Estaciona</a><a href="#app-mando" style="--c:#2c3440;--d:#9aa8b5"><i></i>Centro de Mando</a></nav>
       <div class="riel" tabindex="0" role="region" aria-label="Aplicaciones">
-          <article class="app" style="--c:#7a5210"><div class="pantalla"><img src="img/reservaki.webp" width="720" height="1558" alt="Reservaki: elegir servicio, barbero y día" loading="lazy" draggable="false"></div><div><h3>Reservaki</h3><p>Reservas con abono, agenda y caja para barberías y peluquerías.</p><a class="enlace" href="https://reservaki.codefixservice.workers.dev/">Abrir Reservaki</a></div></article>
-          <article class="app" style="--c:#1c46a8"><div class="pantalla"><img src="img/despega-pyme.webp" width="720" height="1558" alt="Despega Pyme: tienda con productos y precios" loading="lazy" draggable="false"></div><div><h3>Despega Pyme</h3><p>Tienda online, caja y pedidos para quienes venden productos.</p><a class="enlace" href="https://despegapyme.codefixservice.workers.dev/">Abrir Despega Pyme</a></div></article>
-          <article class="app" style="--c:#11692f"><div class="pantalla"><img src="img/bicitaller.webp" width="720" height="1558" alt="BiciTaller: agenda con bicicletas en reparación" loading="lazy" draggable="false"></div><div><h3>BiciTaller</h3><p>Agenda, órdenes de trabajo y clientes para talleres de bicicletas.</p><a class="enlace" href="https://bicitaller.codefixservice.workers.dev/">Abrir BiciTaller</a></div></article>
-          <article class="app" style="--c:#075e4a"><div class="pantalla"><img src="img/billetera.webp" width="720" height="1558" alt="Billetera: total por cobrar y caja del mes" loading="lazy" draggable="false"></div><div><h3>Billetera</h3><p>Fiados, cuotas y caja del negocio, con cobro por WhatsApp.</p><a class="enlace" href="https://billetera.codefixservice.workers.dev/">Abrir Billetera</a></div></article>
-          <article class="app" style="--c:#26306f"><img class="icono" src="img/icono-estaciona.webp" width="256" height="256" alt="" loading="lazy"><div><h3>Estaciona</h3><p>Mapa para publicar y arrendar estacionamientos por hora, día o mes.</p><a class="enlace" href="https://estacionamiento.codefixservice.workers.dev/">Abrir Estaciona</a></div></article>
-          <article class="app" style="--c:#2b3436"><img class="icono" src="img/icono-centro-de-mando.webp" width="256" height="256" alt="" loading="lazy"><div><h3>Centro de Mando</h3><p>El panel interno desde donde administro usuarios, pagos y versiones de todas las apps.</p></div></article>
+          <article class="app" id="app-reservaki" style="--c:#7a2f12;--d:#f2a64b">
+            <div class="mundo"><canvas class="planeta" data-tipo="1" data-colores="#7a2f12,#f2a64b,#ffd9a0" data-aro="0" aria-hidden="true"></canvas><div class="pantalla"><img src="img/reservaki.webp" width="720" height="1558" alt="Reservaki: elegir servicio, barbero y día" loading="lazy" draggable="false"></div></div>
+            <div class="ficha"><h3>Reservaki</h3><p>Reservas con abono, agenda y caja para barberías y peluquerías.</p><div class="acciones"><a class="boton vivo iman" href="https://reservaki.codefixservice.workers.dev/registro/" aria-label="Crear mi cuenta en Reservaki">Crear mi cuenta</a><a class="boton otro iman" href="https://wa.me/56950868263?text=Hola%20Josu%C3%A9%2C%20vi%20tu%20portafolio%20y%20tengo%20una%20duda%20sobre%20la%20app%20Reservaki." aria-label="Tengo una duda sobre Reservaki: escribir por WhatsApp">Tengo una duda</a></div></div>
+          </article>
+          <article class="app" id="app-despega" style="--c:#0c3fb0;--d:#5fc3a0">
+            <div class="mundo"><canvas class="planeta" data-tipo="2" data-colores="#0c3fb0,#5fc3a0,#9fd0ff" data-aro="0" aria-hidden="true"></canvas><div class="pantalla"><img src="img/despega-pyme.webp" width="720" height="1558" alt="Despega Pyme: tienda con productos y precios" loading="lazy" draggable="false"></div></div>
+            <div class="ficha"><h3>Despega Pyme</h3><p>Tienda online, caja y pedidos para quienes venden productos.</p><div class="acciones"><a class="boton vivo iman" href="https://despegapyme.codefixservice.workers.dev/n/" aria-label="Crear mi cuenta en Despega Pyme">Crear mi cuenta</a><a class="boton otro iman" href="https://wa.me/56950868263?text=Hola%20Josu%C3%A9%2C%20vi%20tu%20portafolio%20y%20tengo%20una%20duda%20sobre%20la%20app%20Despega%20Pyme." aria-label="Tengo una duda sobre Despega Pyme: escribir por WhatsApp">Tengo una duda</a></div></div>
+          </article>
+          <article class="app" id="app-bicitaller" style="--c:#0b4a2a;--d:#86d95a">
+            <div class="mundo"><canvas class="planeta" data-tipo="1" data-colores="#0b4a2a,#86d95a,#d9ffb0" data-aro="0" aria-hidden="true"></canvas><div class="pantalla"><img src="img/bicitaller.webp" width="720" height="1558" alt="BiciTaller: agenda con bicicletas en reparación" loading="lazy" draggable="false"></div></div>
+            <div class="ficha"><h3>BiciTaller</h3><p>Agenda, órdenes de trabajo y clientes para talleres de bicicletas.</p><div class="acciones"><a class="boton vivo iman" href="https://bicitaller.codefixservice.workers.dev/n/#taller" aria-label="Crear mi cuenta en BiciTaller">Crear mi cuenta</a><a class="boton otro iman" href="https://wa.me/56950868263?text=Hola%20Josu%C3%A9%2C%20vi%20tu%20portafolio%20y%20tengo%20una%20duda%20sobre%20la%20app%20BiciTaller." aria-label="Tengo una duda sobre BiciTaller: escribir por WhatsApp">Tengo una duda</a></div></div>
+          </article>
+          <article class="app" id="app-billetera" style="--c:#04604c;--d:#e8d28a">
+            <div class="mundo"><canvas class="planeta" data-tipo="0" data-colores="#04604c,#e8d28a,#8ff5cf" data-aro="1" aria-hidden="true"></canvas><div class="pantalla"><img src="img/billetera.webp" width="720" height="1558" alt="Billetera: total por cobrar y caja del mes" loading="lazy" draggable="false"></div></div>
+            <div class="ficha"><h3>Billetera</h3><p>Fiados, cuotas y caja del negocio, con cobro por WhatsApp.</p><div class="acciones"><a class="boton vivo iman" href="https://billetera.codefixservice.workers.dev/#crear" aria-label="Crear mi cuenta en Billetera">Crear mi cuenta</a><a class="boton otro iman" href="https://wa.me/56950868263?text=Hola%20Josu%C3%A9%2C%20vi%20tu%20portafolio%20y%20tengo%20una%20duda%20sobre%20la%20app%20Billetera." aria-label="Tengo una duda sobre Billetera: escribir por WhatsApp">Tengo una duda</a></div></div>
+          </article>
+          <article class="app" id="app-estaciona" style="--c:#2a48b4;--d:#7f9cff">
+            <div class="mundo"><canvas class="planeta" data-tipo="3" data-colores="#2a48b4,#7f9cff,#ffc46b" data-aro="0" aria-hidden="true"></canvas><img class="icono" src="img/icono-estaciona.webp" width="256" height="256" alt="" loading="lazy" draggable="false"></div>
+            <div class="ficha"><h3>Estaciona</h3><p>Mapa para publicar y arrendar estacionamientos por hora, día o mes.</p><div class="acciones"><a class="boton vivo iman" href="https://estacionamiento.codefixservice.workers.dev/#/reservas" aria-label="Crear mi cuenta en Estaciona">Crear mi cuenta</a><a class="boton otro iman" href="https://wa.me/56950868263?text=Hola%20Josu%C3%A9%2C%20vi%20tu%20portafolio%20y%20tengo%20una%20duda%20sobre%20la%20app%20Estaciona." aria-label="Tengo una duda sobre Estaciona: escribir por WhatsApp">Tengo una duda</a></div></div>
+          </article>
+          <article class="app" id="app-mando" style="--c:#2c3440;--d:#9aa8b5">
+            <div class="mundo"><canvas class="planeta" data-tipo="4" data-colores="#2c3440,#9aa8b5,#5df2d6" data-aro="1" aria-hidden="true"></canvas><img class="icono" src="img/icono-centro-de-mando.webp" width="256" height="256" alt="" loading="lazy" draggable="false"></div>
+            <div class="ficha"><h3>Centro de Mando</h3><p>El panel interno desde donde administro usuarios, pagos y versiones de todas las apps. Es de uso propio, por eso no tiene registro.</p></div>
+          </article>
       </div>
+    </div>
+  </section>
+
+  <!-- Oferta: se muestra solo cuando OFERTA_ACTIVA es true en js/main.js -->
+  <section class="seccion oferta" id="oferta" data-oferta hidden>
+    <div class="container-xl">
+      <div class="pase sube">
+        <div class="pase-a">
+          <p class="cifra">40%</p>
+          <h2>de descuento en tu primera compra</h2>
+          <p>Para las cinco apps. Vale una vez por negocio, en tu primer pago de Premium, y no se suma con otros descuentos.</p>
+        </div>
+        <div class="pase-b">
+          <p class="mb-2">Tu código</p>
+          <output class="codigo" id="codigo">PRIMERACOMPRA</output>
+          <button class="boton w-100" type="button" id="copiar">Copiar código</button>
+          <p class="visually-hidden" role="status" id="copiado"></p>
+        </div>
+      </div>
+      <ol class="pasos row mt-5 gx-5">
+        <li class="col-md-4 sube"><b>Crea tu cuenta gratis</b><span class="suave">Elige tu app y regístrate.</span></li>
+        <li class="col-md-4 sube"><b>Elige Premium</b><span class="suave">Está en tu app, en la parte de tu plan.</span></li>
+        <li class="col-md-4 sube"><b>Escribe el código al pagar</b><span class="suave">El precio baja antes de que transfieras.</span></li>
+      </ol>
+      <a class="boton vivo mt-4" href="#apps">Elegir mi app</a>
     </div>
   </section>
 
