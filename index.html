@@ -1,136 +1,139 @@
 <!doctype html>
-<html lang="es-CL">
+<html lang="es-CL" data-bs-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Portafolio de Josué · CodeFix</title>
-<meta name="description" content="Páginas web, aplicaciones y contenido para negocios en Chile. Mira los proyectos de Josué, de CodeFix, y escríbele por WhatsApp.">
+<meta name="description" content="Páginas web, reservas online, aplicaciones y contenido para negocios en Chile. Mira los proyectos de Josué, de CodeFix, y escríbele por WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:title" content="Portafolio de Josué · CodeFix">
-<meta property="og:description" content="Páginas web, aplicaciones y contenido para negocios en Chile.">
-<meta name="theme-color" content="#ffffff">
+<meta property="og:description" content="Páginas web, reservas online, aplicaciones y contenido para negocios en Chile.">
+<meta name="theme-color" content="#06090b">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/bootstrap.min.css">
 <link rel="stylesheet" href="styles.css">
+<script defer src="vendor/bootstrap.bundle.min.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/ScrollTrigger.min.js"></script>
+<script defer src="js/main.js"></script>
 </head>
 <body>
-<header>
-  <strong>CodeFix</strong>
-  <nav aria-label="Secciones">
-    <a href="#web">Web</a><a href="#apps">Apps</a><a href="#contenido">Contenido</a><a href="#contacto">Contacto</a>
-  </nav>
-</header>
+<nav class="navbar navbar-expand-lg fixed-top" aria-label="Principal">
+  <div class="container-xl">
+    <a class="navbar-brand" href="#inicio">CodeFix</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <div class="navbar-nav ms-auto gap-lg-3">
+        <a class="nav-link" href="#web">Web</a><a class="nav-link" href="#apps">Apps</a><a class="nav-link" href="#contenido">Contenido</a><a class="nav-link" href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </div>
+  <div id="avance"></div>
+</nav>
 
 <main>
-  <section class="banda portada">
-    <div class="ancho intro">
-      <h1>Hago webs y apps para que los negocios reciban clientes desde el celular</h1>
-      <div>
-        <p>Soy Josué. Diseño, programo y hago el contenido para negocios en Chile. Esto es lo que he construido.</p>
-        <a class="boton" href="https://wa.me/56950868263?text=Hola%20Josu%C3%A9%2C%20vi%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20mi%20negocio.">Escríbeme por WhatsApp</a>
+  <section class="portada" id="inicio">
+    <canvas id="fondo" aria-hidden="true"></canvas>
+    <div class="container-xl">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6">
+          <h1><span class="linea"><span>Tu negocio,</span></span><span class="linea"><span>abierto en cada</span></span><span class="linea"><span>celular</span></span></h1>
+          <p class="entra my-4">Soy Josué. Creo páginas web, reservas online, apps y contenido para que tus clientes te encuentren y te escriban.</p>
+          <div class="entra d-flex flex-wrap gap-3">
+            <a class="boton iman" href="#contacto">Quiero algo así</a>
+            <a class="boton otro iman" href="#web">Ver trabajos</a>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="aro"><div class="giro">
+            <figure><img src="img/spacio5-celular.webp" width="720" height="1467" alt="Web de Spacio5 en el celular" loading="eager" draggable="false"></figure>
+            <figure><img src="img/reservaki.webp" width="720" height="1558" alt="Reservaki: reserva de hora" loading="eager" draggable="false"></figure>
+            <figure><img src="img/despega-pyme.webp" width="720" height="1558" alt="Despega Pyme: tienda online" loading="eager" draggable="false"></figure>
+            <figure><img src="img/spacio5-reservas.webp" width="720" height="1467" alt="Reservas online de Spacio5" loading="eager" draggable="false"></figure>
+            <figure><img src="img/bicitaller.webp" width="720" height="1558" alt="BiciTaller: agenda del taller" loading="eager" draggable="false"></figure>
+            <figure><img src="img/billetera.webp" width="720" height="1558" alt="Billetera: cobros del negocio" loading="eager" draggable="false"></figure>
+          </div></div>
+        </div>
       </div>
     </div>
   </section>
-  <div class="escena"><div class="ancho">
-    <img class="web" src="img/spacio5-web.webp" width="1600" height="1000" alt="Página de masajes de Spacio5 en un computador" fetchpriority="high">
-    <img class="cel" src="img/spacio5-celular.webp" width="720" height="1467" alt="La misma página de Spacio5 en un celular">
-  </div></div>
 
-  <section class="banda" id="web">
-    <div class="ancho caso">
-      <div class="texto">
+  <div class="cinta" aria-hidden="true"><div><span>Páginas web</span><span>Reservas online</span><span>Tiendas</span><span>Apps a medida</span><span>Contenido para redes</span><span>WhatsApp</span><span>Páginas web</span><span>Reservas online</span><span>Tiendas</span><span>Apps a medida</span><span>Contenido para redes</span><span>WhatsApp</span><span>Páginas web</span><span>Reservas online</span><span>Tiendas</span><span>Apps a medida</span><span>Contenido para redes</span><span>WhatsApp</span><span>Páginas web</span><span>Reservas online</span><span>Tiendas</span><span>Apps a medida</span><span>Contenido para redes</span><span>WhatsApp</span></div></div>
+
+  <section class="seccion" id="web">
+    <div class="container-xl">
+      <div class="col-lg-8 mb-5 sube">
         <h2>Spacio5: de la búsqueda a la hora reservada</h2>
-        <p>Sitio web para un centro de masajes, podología y estética en Santiago Centro. La clienta ve los precios, elige servicio, profesional y hora, y confirma con un abono.</p>
-        <ul>
-          <li>Página propia para cada servicio, con precios y preguntas frecuentes</li>
-          <li>Reserva online en cuatro pasos</li>
-          <li>Gift cards y promociones</li>
-          <li>Botones de WhatsApp con el mensaje ya escrito</li>
-        </ul>
-        <p class="nota">Hecho con WordPress y Divi.</p>
-        <a class="enlace" href="https://spacio5.com/">Visitar spacio5.com</a>
+        <p class="suave fs-5 mt-3">Sitio web para un centro de masajes, podología y estética en Santiago Centro.</p>
       </div>
-      <div class="par">
-        <img src="img/spacio5-celular.webp" width="720" height="1467" alt="Portada de la página de masajes en el celular" loading="lazy">
-        <img src="img/spacio5-reservas.webp" width="720" height="1467" alt="Reserva online: elegir servicio y precio" loading="lazy">
+      <div class="escena duo">
+        <div class="ventana"><div class="marco"><i></i><i></i><i></i>spacio5.com</div><img src="img/spacio5-web.webp" width="1600" height="1000" alt="Página de masajes de Spacio5 en un computador" loading="lazy"></div>
+        <div class="movil"><img src="img/spacio5-reservas.webp" width="720" height="1467" alt="Reserva online de Spacio5 en el celular" loading="lazy" draggable="false"></div>
+      </div>
+      <ul class="pasos row mt-5 gx-5">
+        <li class="col-md-6 sube"><b>Reserva en cuatro pasos</b><span class="suave">Servicio, profesional, hora y datos. Se confirma con un abono.</span></li>
+        <li class="col-md-6 sube"><b>Una página por servicio</b><span class="suave">Con precios y preguntas frecuentes, lista para buscadores.</span></li>
+        <li class="col-md-6 sube"><b>Gift cards y promociones</b><span class="suave">Para vender también cuando no hay horas libres.</span></li>
+        <li class="col-md-6 sube"><b>WhatsApp con mensaje escrito</b><span class="suave">La clienta toca y ya está preguntando por su servicio.</span></li>
+      </ul>
+      <a class="enlace mt-4" href="https://spacio5.com/">Visitar spacio5.com</a>
+    </div>
+  </section>
+
+  <section class="seccion" id="apps">
+    <div class="container-xl">
+      <div class="col-lg-9 mb-5">
+        <h2>Seis apps propias para negocios chilenos</h2>
+        <p class="suave mt-3 mb-0">Se abren desde un link y se instalan en el celular sin pasar por una tienda de apps. Las pantallas usan datos de ejemplo.</p>
+      </div>
+      <div class="riel" tabindex="0" role="region" aria-label="Aplicaciones">
+          <article class="app" style="--c:#7a5210"><div class="pantalla"><img src="img/reservaki.webp" width="720" height="1558" alt="Reservaki: elegir servicio, barbero y día" loading="lazy" draggable="false"></div><div><h3>Reservaki</h3><p>Reservas con abono, agenda y caja para barberías y peluquerías.</p><a class="enlace" href="https://reservaki.codefixservice.workers.dev/">Abrir Reservaki</a></div></article>
+          <article class="app" style="--c:#1c46a8"><div class="pantalla"><img src="img/despega-pyme.webp" width="720" height="1558" alt="Despega Pyme: tienda con productos y precios" loading="lazy" draggable="false"></div><div><h3>Despega Pyme</h3><p>Tienda online, caja y pedidos para quienes venden productos.</p><a class="enlace" href="https://despegapyme.codefixservice.workers.dev/">Abrir Despega Pyme</a></div></article>
+          <article class="app" style="--c:#11692f"><div class="pantalla"><img src="img/bicitaller.webp" width="720" height="1558" alt="BiciTaller: agenda con bicicletas en reparación" loading="lazy" draggable="false"></div><div><h3>BiciTaller</h3><p>Agenda, órdenes de trabajo y clientes para talleres de bicicletas.</p><a class="enlace" href="https://bicitaller.codefixservice.workers.dev/">Abrir BiciTaller</a></div></article>
+          <article class="app" style="--c:#075e4a"><div class="pantalla"><img src="img/billetera.webp" width="720" height="1558" alt="Billetera: total por cobrar y caja del mes" loading="lazy" draggable="false"></div><div><h3>Billetera</h3><p>Fiados, cuotas y caja del negocio, con cobro por WhatsApp.</p><a class="enlace" href="https://billetera.codefixservice.workers.dev/">Abrir Billetera</a></div></article>
+          <article class="app" style="--c:#26306f"><img class="icono" src="img/icono-estaciona.webp" width="256" height="256" alt="" loading="lazy"><div><h3>Estaciona</h3><p>Mapa para publicar y arrendar estacionamientos por hora, día o mes.</p><a class="enlace" href="https://estacionamiento.codefixservice.workers.dev/">Abrir Estaciona</a></div></article>
+          <article class="app" style="--c:#2b3436"><img class="icono" src="img/icono-centro-de-mando.webp" width="256" height="256" alt="" loading="lazy"><div><h3>Centro de Mando</h3><p>El panel interno desde donde administro usuarios, pagos y versiones de todas las apps.</p></div></article>
       </div>
     </div>
   </section>
 
-  <section class="banda gris" id="apps">
-    <div class="ancho">
-      <div class="titulo">
-        <h2>Seis aplicaciones propias, pensadas para negocios chilenos</h2>
-        <p>Se abren desde un link y se instalan en el celular sin pasar por una tienda de apps.</p>
-      </div>
-      <div class="apps">
-        <article class="app">
-          <div class="pantalla"><img src="img/reservaki.webp" width="720" height="1558" alt="Reservaki: elegir servicio, barbero y día" loading="lazy"></div>
-          <h3>Reservaki</h3>
-          <p>Reservas con abono, agenda y caja para barberías y peluquerías.</p>
-          <a class="enlace" href="https://reservaki.codefixservice.workers.dev/">Abrir Reservaki</a>
-        </article>
-        <article class="app">
-          <div class="pantalla"><img src="img/despega-pyme.webp" width="720" height="1558" alt="Despega Pyme: tienda online con productos y precios" loading="lazy"></div>
-          <h3>Despega Pyme</h3>
-          <p>Tienda online, caja y pedidos para quienes venden productos.</p>
-          <a class="enlace" href="https://despegapyme.codefixservice.workers.dev/">Abrir Despega Pyme</a>
-        </article>
-        <article class="app">
-          <div class="pantalla"><img src="img/bicitaller.webp" width="720" height="1558" alt="BiciTaller: agenda del día con bicicletas en reparación" loading="lazy"></div>
-          <h3>BiciTaller</h3>
-          <p>Agenda, órdenes de trabajo y clientes para talleres de bicicletas.</p>
-          <a class="enlace" href="https://bicitaller.codefixservice.workers.dev/">Abrir BiciTaller</a>
-        </article>
-        <article class="app">
-          <div class="pantalla"><img src="img/billetera.webp" width="720" height="1558" alt="Billetera: total que deben los clientes y caja del mes" loading="lazy"></div>
-          <h3>Billetera</h3>
-          <p>Fiados, cuotas y caja del negocio, con cobro por WhatsApp.</p>
-          <a class="enlace" href="https://billetera.codefixservice.workers.dev/">Abrir Billetera</a>
-        </article>
-      </div>
-      <div class="otras">
-        <article class="app">
-          <img src="img/icono-estaciona.webp" width="256" height="256" alt="" loading="lazy">
-          <h3>Estaciona</h3>
-          <p>Mapa para publicar y arrendar estacionamientos por hora, día o mes.</p>
-          <a class="enlace" href="https://estacionamiento.codefixservice.workers.dev/">Abrir Estaciona</a>
-        </article>
-        <article class="app">
-          <img src="img/icono-centro-de-mando.webp" width="256" height="256" alt="" loading="lazy">
-          <h3>Centro de Mando</h3>
-          <p>El panel interno desde donde administro usuarios, pagos y versiones de todas las apps.</p>
-        </article>
-      </div>
-      <p class="nota" style="margin-top:32px">Las pantallas de las apps usan nombres y montos de ejemplo.</p>
-    </div>
-  </section>
-
-  <section class="banda" id="contenido">
-    <div class="ancho caso">
-      <img class="pieza" src="img/cicloservice-domingo.webp" width="1000" height="1250" alt="Publicación de Ciclo Service: domingo abierto de 10:15 a 14:00" loading="lazy">
-      <div class="texto">
-        <h2>Ciclo Service: contenido para un taller de bicicletas</h2>
-        <p>Marketing para un taller de Ñuñoa: publicaciones, historias, carruseles y reels que explican el servicio y avisan horarios y campañas.</p>
-        <ul>
-          <li>Campaña de domingo abierto</li>
-          <li>Carrusel de lanzamiento del Club Cicloservice</li>
-          <li>Reels educativos sobre frenos y tornillos</li>
-        </ul>
-        <a class="enlace" href="https://www.instagram.com/cicloservice/">Ver el Instagram de Ciclo Service</a>
+  <section class="seccion" id="contenido">
+    <div class="container-xl">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6 sube"><div class="poster"><img src="img/cicloservice-domingo.webp" width="1000" height="1250" alt="Publicación de Ciclo Service: domingo abierto de 10:15 a 14:00" loading="lazy"></div></div>
+        <div class="col-lg-6 sube">
+          <h2>Ciclo Service: contenido que avisa y enseña</h2>
+          <p class="suave fs-5 my-4">Marketing para un taller de bicicletas de Ñuñoa.</p>
+          <ul class="pasos">
+            <li><b>Campaña de domingo abierto</b></li>
+            <li><b>Carrusel de lanzamiento del Club Cicloservice</b></li>
+            <li><b>Reels educativos sobre frenos y tornillos</b></li>
+          </ul>
+          <a class="enlace mt-3" href="https://www.instagram.com/cicloservice/">Ver el Instagram de Ciclo Service</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="banda negro" id="contacto">
-    <div class="ancho contacto">
-      <h2>¿Tu negocio necesita algo así?</h2>
-      <p>Cuéntame qué vendes y cómo te contactan hoy tus clientes. Te respondo con una propuesta concreta.</p>
-      <a class="boton" href="https://wa.me/56950868263?text=Hola%20Josu%C3%A9%2C%20vi%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20mi%20negocio.">Escríbeme por WhatsApp</a>
+  <section class="seccion contacto" id="contacto">
+    <div class="container-xl">
+      <h2 class="col-lg-9 mb-5">Arma tu idea y mándamela lista</h2>
+      <form class="row g-5" id="pedido">
+        <div class="col-lg-7">
+          <fieldset><legend>¿Qué tienes?</legend><label class="opcion"><input type="radio" name="rubro" value="un centro de estética" checked><span>Estética o masajes</span></label><label class="opcion"><input type="radio" name="rubro" value="una barbería"><span>Barbería o peluquería</span></label><label class="opcion"><input type="radio" name="rubro" value="una tienda"><span>Tienda</span></label><label class="opcion"><input type="radio" name="rubro" value="un taller"><span>Taller</span></label><label class="opcion"><input type="radio" name="rubro" value="un negocio"><span>Otro negocio</span></label></fieldset>
+          <fieldset class="mb-0"><legend>¿Qué necesitas?</legend><label class="opcion"><input type="checkbox" name="necesita" value="una página web" checked><span>Página web</span></label><label class="opcion"><input type="checkbox" name="necesita" value="un sistema de reservas" checked><span>Reservas online</span></label><label class="opcion"><input type="checkbox" name="necesita" value="una tienda online"><span>Tienda online</span></label><label class="opcion"><input type="checkbox" name="necesita" value="contenido para redes"><span>Contenido para redes</span></label></fieldset>
+        </div>
+        <div class="col-lg-5">
+          <div class="mensaje"><b>Tu mensaje</b><output id="texto">Hola Josué, vi tu portafolio y quiero conversar sobre mi negocio.</output>
+          <a class="boton w-100" id="enviar" href="https://wa.me/56950868263?text=Hola%20Josu%C3%A9%2C%20vi%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20mi%20negocio.">Enviar por WhatsApp</a></div>
+        </div>
+      </form>
     </div>
   </section>
 </main>
-<footer>© 2026 CodeFix · Chile</footer>
+<footer><div class="container-xl">© 2026 CodeFix · Chile</div></footer>
+<a class="boton fijo" href="#contacto">Quiero algo así</a>
 </body>
 </html>
