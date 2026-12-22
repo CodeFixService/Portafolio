@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+.vista.html
+node_modules
+wrangler.jsonc
+README.md
+CLAUDE.md

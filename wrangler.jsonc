@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers: publica el sitio estático. Sin comando de compilación; implementar con "npx wrangler deploy".
+  "name": "portafolio",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}
