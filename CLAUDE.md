@@ -17,3 +17,4 @@ Sitio estático en español de Chile. Bootstrap 5.3.3 y GSAP 3.12.5 en `vendor/`
 - Anima solo `transform` y `opacity`. Todo se apaga con `prefers-reduced-motion`, y el contenido debe leerse sin JavaScript.
 - Colores: variables al inicio de `styles.css`.
 - Revisa cada cambio a 390 px y 1280 px de ancho.
+- Si cambia el dominio, actualiza `og:url`, `og:image` y `canonical` en `index.html`. La imagen para compartir es `img/compartir.jpg` (1200×630).
