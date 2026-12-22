@@ -9,6 +9,7 @@ Usa Bootstrap 5.3.3, GSAP 3.12.5 y WebGL, todo incluido en el proyecto.
 - `js/cosmos.js`: estrellas, nebulosa y planetas
 - `vendor/`: Bootstrap y GSAP (no editar)
 - `img/`: imágenes en WebP
+- `video/`: reels comprimidos
 - `fonts/`: tipografías Unbounded y Hanken Grotesk (licencias incluidas)
 
 ## Verlo en tu computador

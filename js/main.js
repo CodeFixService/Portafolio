@@ -16,6 +16,8 @@ const raton = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const t = `Hola Josué, vi tu portafolio. Tengo ${rubro}` + (lista ? ` y me interesa ${lista}.` : '.') + ' ¿Conversamos?';
     salida.textContent = t; boton.href = 'https://wa.me/56950868263?text=' + encodeURIComponent(t);
   };
+  // Los botones "Lo quiero" marcan su servicio antes de bajar al formulario.
+  document.addEventListener('click', (e) => { const p = e.target.closest('[data-pide]'); if (!p) return; $$('[name=necesita]', f).forEach((i) => { i.checked = i.value === p.dataset.pide; }); armar(); });
   f.addEventListener('change', armar); f.addEventListener('submit', (e) => e.preventDefault()); armar();
 }
 
@@ -30,6 +32,31 @@ if (OFERTA_ACTIVA) {
     clearTimeout(id); id = setTimeout(() => { b.textContent = 'Copiar código'; }, 2600);
   });
 }
+
+/* 1c. Tarjetas que giran: el lado oculto no recibe foco */
+document.documentElement.classList.add('js');
+$$('.volteo').forEach((t) => { const [fr, ds] = $$('.cara', t), b = $('.gira', fr), v = $('.volver', ds); ds.inert = true;
+  const gira = (si) => { t.classList.toggle('vuelta', si); fr.inert = si; ds.inert = !si; b.setAttribute('aria-expanded', si); (si ? $('.boton', ds) : b).focus({ preventScroll: true }); };
+  b.addEventListener('click', () => gira(true)); v.addEventListener('click', () => gira(false)); });
+
+/* 1d. Galería: filtros y visor */
+{
+  const ps = $$('.pieza'), fl = $$('.filtros button'), visor = $('#visor'), cuerpo = $('.modal-body', visor); let abre = null;
+  fl.forEach((b) => b.addEventListener('click', () => {
+    fl.forEach((x) => x.setAttribute('aria-pressed', x === b));
+    ps.forEach((p) => { p.hidden = b.dataset.ver !== 'todo' && p.dataset.tipo !== b.dataset.ver; if (!p.hidden && !quieto) p.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'ease-out' }); });
+    window.ScrollTrigger?.refresh();
+  }));
+  ps.forEach((p) => p.addEventListener('click', (e) => {
+    if (!window.bootstrap) return; e.preventDefault(); abre = p;
+    const im = $('img', p), m = document.createElement(p.dataset.tipo === 'reel' ? 'video' : 'img');
+    if (m.tagName === 'VIDEO') { m.controls = m.autoplay = m.playsInline = true; m.poster = im.src; } else m.alt = im.alt;
+    m.src = p.href; m.style.aspectRatio = getComputedStyle(p).getPropertyValue('--r'); cuerpo.replaceChildren(m); $('#visor-t').textContent = im.alt; bootstrap.Modal.getOrCreateInstance(visor).show();
+  }));
+  visor.addEventListener('hide.bs.modal', () => $('video', cuerpo)?.pause());
+  visor.addEventListener('hidden.bs.modal', () => { cuerpo.replaceChildren(); abre?.focus({ preventScroll: true }); });
+}
+for (const s of ['shown.bs.collapse', 'hidden.bs.collapse', 'shown.bs.tab']) document.addEventListener(s, (e) => { if (!e.target.closest('.navbar')) window.ScrollTrigger?.refresh(); });
 
 /* 2. Menú: se cierra al elegir y baja suave */
 document.addEventListener('click', (e) => {
@@ -84,7 +111,8 @@ if (window.Cosmos) {
   const ver = () => { nav.classList.toggle('baja', !ini); fijo.classList.toggle('sale', !ini && !fin && !ap); };
   new IntersectionObserver(([x]) => { ini = x.isIntersecting; ver(); }).observe($('.portada'));
   new IntersectionObserver(([x]) => { ap = x.isIntersecting; ver(); }, { rootMargin: '-40% 0px -40%' }).observe($('#apps'));
-  new IntersectionObserver(([x]) => { fin = x.isIntersecting; ver(); }).observe($('#contacto'));
+  // Desde el contacto hacia abajo, el botón ya no hace falta.
+  new IntersectionObserver(([x]) => { fin = x.isIntersecting || x.boundingClientRect.top < 0; ver(); }).observe($('#contacto'));
 }
 
 /* 5b. Viaje entre apps: los planetas chicos llevan a cada app */
@@ -111,6 +139,7 @@ if (!quieto && window.gsap && window.ScrollTrigger) {
   gsap.from('.aro', { opacity: 0, duration: 1.2, delay: .1, ease: 'power2.out' });
   gsap.to('#avance', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: .3 } });
   $$('.sube').forEach((e) => gsap.from(e, { y: 46, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: e, start: 'top 88%', once: true } }));
+  gsap.fromTo('.camino', { '--l': 0 }, { '--l': 1, ease: 'none', scrollTrigger: { trigger: '.camino', start: 'top 80%', end: 'bottom 55%', scrub: .4 } });
   const mm = gsap.matchMedia();
   gsap.timeline({ scrollTrigger: { trigger: '.escena', start: 'top 95%', end: 'top 20%', scrub: .5 } })
     .from('.ventana', { rotateX: 48, scale: .84, ease: 'none' }).from('.movil', { yPercent: 55, rotate: 9, ease: 'none' }, 0);
@@ -135,13 +164,11 @@ if (!quieto && window.gsap && window.ScrollTrigger) {
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
 }
 
-/* 7. Afiche inclinado y botones imantados, solo con mouse */
+/* 7. Piezas inclinadas y botones imantados, solo con mouse */
 if (raton && !quieto && window.gsap) {
-  const p = $('.poster'), rx = gsap.quickTo(p, 'rotationX', { duration: .5 }), ry = gsap.quickTo(p, 'rotationY', { duration: .5 });
-  gsap.set(p, { transformPerspective: 900 });
-  p.addEventListener('pointermove', (e) => { const r = p.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-    ry(x * 20); rx(-y * 20); p.style.setProperty('--gx', x * 50 + '%'); p.style.setProperty('--gy', y * 50 + '%'); });
-  p.addEventListener('pointerleave', () => { rx(0); ry(0); });
+  $$('.pieza').forEach((p) => { const rx = gsap.quickTo(p, 'rotationX', { duration: .5 }), ry = gsap.quickTo(p, 'rotationY', { duration: .5 }); gsap.set(p, { transformPerspective: 900 });
+    p.addEventListener('pointermove', (e) => { const r = p.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 12); rx(((e.clientY - r.top) / r.height - .5) * -12); });
+    p.addEventListener('pointerleave', () => { rx(0); ry(0); }); });
   $$('.iman').forEach((b) => { const x = gsap.quickTo(b, 'x', { duration: .4 }), y = gsap.quickTo(b, 'y', { duration: .4 });
     b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * .22); y((e.clientY - r.top - r.height / 2) * .3); });
     b.addEventListener('pointerleave', () => { x(0); y(0); }); });

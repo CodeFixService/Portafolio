@@ -7,7 +7,10 @@ Sitio estático en español de Chile. Bootstrap 5.3.3 y GSAP 3.12.5 en `vendor/`
 - Oferta PRIMERACOMPRA: `OFERTA_ACTIVA` al inicio de `js/main.js`. Va en `false` hasta que el cupón funcione en vivo en las cinco apps.
 - `js/cosmos.js` pinta nebulosa, estrellas y planetas con WebGL. La nebulosa se dibuja una sola vez; los planetas, solo mientras se ven.
 - Los celulares de la portada son los `figure` de `.aro`; se pueden agregar o quitar.
-- El número de WhatsApp está en `js/main.js`, en el botón `#enviar` y en los botones "Tengo una duda" de `index.html`.
+- Servicios: cada `.volteo` tiene `.frente` y `.dorso`. `data-pide` debe ser igual al `value` de una casilla `necesita` del formulario.
+- Galería: cada `a.pieza` lleva `--r` (ancho dividido por alto), `data-tipo` (`reel` o `diseno`) y `href` al archivo completo. Los reels van en `video/`, a 540 px de ancho.
+- Precios de Premium y módulos aparecen en `#modulos` y `#preguntas`; cámbialos en los dos lugares.
+- El número de WhatsApp está en `js/main.js`, en el botón `#enviar`, en los botones "Tengo una duda" y en el pie de `index.html`.
 - Imágenes en WebP dentro de `img/`, con `width`, `height` y `alt`.
 - Usa datos de ejemplo en las capturas. No publiques datos de clientes, cuentas bancarias ni claves.
 - No inventes testimonios, cifras ni resultados.
