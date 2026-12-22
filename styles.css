@@ -15,7 +15,7 @@ h3{font-size:1.3rem}
 .seccion{padding-block:clamp(84px,10.5vw,160px);position:relative}
 
 /* Barra */
-.navbar{--bs-navbar-padding-y:.6rem;background:#04060df5;border-bottom:1px solid transparent;transition:border-color .3s}
+.navbar{--bs-navbar-padding-y:.6rem;background:#04060d;border-bottom:1px solid transparent;transition:border-color .3s}
 .navbar.baja{border-color:var(--linea)}
 .navbar-brand{font-family:Unbounded;font-weight:700;letter-spacing:-.03em}
 .nav-link{min-height:44px;display:flex;align-items:center}
